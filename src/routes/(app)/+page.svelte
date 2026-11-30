@@ -71,9 +71,9 @@
 
 	function challenge_to_interesting_machine_file(challenge: Challenge) {
 		if (challenge == Challenge.BB6) {
-			return 'BB6_holdouts_815.txt';
+			return 'BB6_holdouts_515.txt';
 		} else if (challenge == Challenge.BB2x5) {
-			return 'BB2x5_Rocq_holdouts_60.txt';
+			return 'BB2x5_Rocq_holdouts_37.txt';
 		} else if (challenge == Challenge.BB3x3) {
 			return '3x3_holdout_6.txt';
 		}
@@ -474,7 +474,11 @@
 							rel="external"
 							class="text-blue-400 hover:text-blue-300 cursor-pointer">a list</a
 						>
-						of interesting {challenge_to_state_string(curr_challenge)} machines.
+						of interesting {challenge_to_state_string(curr_challenge)} machines. For the latest list, see
+						<a
+							href="https://wiki.bbchallenge.org/wiki/Holdouts_lists"
+							class="text-blue-400 hover:text-blue-300 cursor-pointer">Holdouts lists</a
+						>.
 					{/if}
 				</div>
 				<!-- <div style="font-size:0.65rem">
