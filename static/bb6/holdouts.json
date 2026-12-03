@@ -10800,7 +10800,7 @@
 			"tags": [],
 			"simulated_halt": {
 				"date": "2026-12-01",
-				"detail": "halts after 522,975,366,622,261,878,650,607,520,574,962,508,840,246 steps (exact GPU and CPU simulation from the blank tape; the checker is proved in Rocq, the GPU code that ran is not proved equivalent to it)",
+				"detail": "halts after 522,975,366,622,261,878,650,607,520,574,962,508,840,246 steps (semi-formal: an exact GPU and CPU simulation from the blank tape whose checker is proved in Rocq; the GPU code that ran is not proved equivalent to it)",
 				"source": "shok_bb6",
 				"steps_log10": 41.7185
 			},
@@ -17524,7 +17524,7 @@
 			"tags": [],
 			"simulated_halt": {
 				"date": "2026-12-01",
-				"detail": "halts after 1,047,664,076,384,998,016,388,098,204,077,682,431,819,579 steps (same table as 1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---, mirrored and started in another state; exact simulation; the checker is proved in Rocq, the GPU code that ran is not proved equivalent to it)",
+				"detail": "halts after 1,047,664,076,384,998,016,388,098,204,077,682,431,819,579 steps (same table as 1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---, mirrored and started in another state; semi-formal: an exact simulation whose checker is proved in Rocq; the GPU code that ran is not proved equivalent to it)",
 				"source": "shok_bb6",
 				"steps_log10": 42.0202
 			},

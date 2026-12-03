@@ -24,7 +24,7 @@ export const STATUS_LABEL = {
 
 export const STATUS_HELP = {
 	open: 'No proof in busycoq, merged or proposed.',
-	sim_halt: 'An accelerated simulation found a halt; there is no Rocq proof yet.',
+	sim_halt: 'A simulation found a halt; there is no complete Rocq proof of it yet.',
 	pr_open: 'An open (unmerged) pull request on busycoq contains a proof.',
 	solved: 'A proof has been merged into busycoq since the list was published.'
 };

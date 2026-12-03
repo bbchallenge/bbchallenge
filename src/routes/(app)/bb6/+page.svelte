@@ -397,7 +397,7 @@
 						Grouped by the kind of evidence. <strong>Rocq proof</strong>, in busycoq (mxdys’s repository of Rocq proofs):
 						<strong>Proof in PR</strong> when it is in an unmerged pull request, <strong>Proved</strong> once merged since the list was
 						published (a holdout leaves the next list then). <strong>Informal</strong>: <strong>Simulated halt</strong>, an accelerated
-						simulation found a halt, with no Rocq proof yet. <strong>None</strong>: no proof of either kind. Probviously
+						simulation found a halt, with no complete Rocq proof yet. <strong>None</strong>: no proof of either kind. Probviously
 						halting or non-halting is a tag, not a proof.
 					</dd>
 					<dt class="font-semibold">Steps simulated</dt>
@@ -572,7 +572,7 @@
 											{#if h.simulated_halt}
 												<li>
 													<strong>Simulated halt</strong> ({h.simulated_halt.date}): {h.simulated_halt.detail}{#if simMachine(h.simulated_halt)}, for the equivalent {simMachine(h.simulated_halt)}{/if}
-													(<a class="link" href={srcUrl(h.simulated_halt.source)} rel="external">details</a>). No Rocq proof yet.
+													(<a class="link" href={srcUrl(h.simulated_halt.source)} rel="external">details</a>). No complete Rocq proof yet.
 												</li>
 											{/if}
 											<li>
