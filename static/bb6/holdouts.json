@@ -853,6 +853,12 @@
 			"discussion": "https://discord.com/channels/960643023006490684/1561037362581086228",
 			"as_of": "2026-11-01"
 		},
+		"shok_bb6": {
+			"name": "Two BB(6) holdouts simulated exactly to their halts (SilasHokanson)",
+			"url": "https://github.com/shok-ing/bb6",
+			"discussion": "https://discord.com/channels/960643023006490684/1239205785913790465/1577905615102152794",
+			"as_of": "2026-12-02"
+		},
 		"history": {
 			"name": "Holdouts lists, BB(6) (bbchallenge wiki)",
 			"url": "https://wiki.bbchallenge.org/wiki/Holdouts_lists#BB(6)",
@@ -902,10 +908,10 @@
 	},
 	"counts": {
 		"by_status": {
-			"open": 492,
+			"open": 490,
 			"pr_open": 11,
 			"solved": 5,
-			"sim_halt": 7
+			"sim_halt": 9
 		},
 		"with_conflicts": 3
 	},
@@ -10792,6 +10798,12 @@
 			"tm": "1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---",
 			"name": null,
 			"tags": [],
+			"simulated_halt": {
+				"date": "2026-12-01",
+				"detail": "halts after 522,975,366,622,261,878,650,607,520,574,962,508,840,246 steps (exact GPU and CPU simulation from the blank tape; the checker is proved in Rocq, the GPU code that ran is not proved equivalent to it)",
+				"source": "shok_bb6",
+				"steps_log10": 41.7185
+			},
 			"aliases": [],
 			"class": "Shift-overflow bouncer counter",
 			"classifications": [
@@ -17510,6 +17522,12 @@
 			"tm": "1RB0RA_0RC0RE_1LD1LF_1LE0LC_1RA0LD_0RA---",
 			"name": null,
 			"tags": [],
+			"simulated_halt": {
+				"date": "2026-12-01",
+				"detail": "halts after 1,047,664,076,384,998,016,388,098,204,077,682,431,819,579 steps (same table as 1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---, mirrored and started in another state; exact simulation; the checker is proved in Rocq, the GPU code that ran is not proved equivalent to it)",
+				"source": "shok_bb6",
+				"steps_log10": 42.0202
+			},
 			"aliases": [],
 			"class": "Shift-overflow bouncer counter",
 			"classifications": [

@@ -126,7 +126,8 @@
 	const simMachine = (s: object) => (s as { machine?: string }).machine;
 	function simulated(h: Holdout): { text: string; log: number } | null {
 		const halt = h.simulated_halt?.steps_log10;
-		if (halt) return { text: `halts after ≈ 10^(${sci(Math.log10(halt))})`, log: halt };
+		// a halt after 10^42 steps reads as 1.0e42; the vampires' (10^(2.6e11) steps) need a second level
+		if (halt) return { text: `halts after ≈ ${halt < 1000 ? sci(halt) : `10^(${sci(Math.log10(halt))})`}`, log: halt };
 		const s = h.slugbird?.simulated ? log10Of(h.slugbird.simulated) : null;
 		const k = h.sheet?.simulated_log10_min ?? null;
 		if (s !== null && (k === null || s >= k)) return { text: sci(s), log: s };
