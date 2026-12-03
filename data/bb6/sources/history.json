@@ -1,6 +1,6 @@
 {
 	"source": "https://wiki.bbchallenge.org/wiki/Holdouts_lists#BB(6)",
-	"fetched_at": "2026-11-05T20:19:08.546Z",
+	"fetched_at": "2026-12-03T02:50:32.910Z",
 	"lists": [
 		{
 			"date": "2023-05-10",
@@ -345,6 +345,12 @@
 			"count": 608,
 			"by": "mxdys",
 			"link": "https://discord.com/channels/960643023006490684/1239205785913790465/1565584609176195113"
+		},
+		{
+			"date": "2026-11-29",
+			"count": 515,
+			"by": "mxdys",
+			"link": "https://discord.com/channels/960643023006490684/1239205785913790465/1576606964140744805"
 		}
 	]
 }

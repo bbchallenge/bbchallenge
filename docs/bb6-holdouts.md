@@ -15,7 +15,7 @@ by hand and commit. The busycoq status is refreshed in the visitor's browser (se
 | `src/lib/bb6/busycoq_live.js` | The browser's live check against the GitHub API, and the overlay it applies. |
 | `src/lib/bb6/classes.js`, `table.css` | Class → wiki page map, labels; responsive card layout. |
 | `static/bb6/holdouts.json`, `src/lib/bb6/summary.json` | The generated data file (and a 3-line summary for the homepage) (schema below, JSON Schema in `static/bb6/holdouts.schema.json`). |
-| `static/BB6_holdouts_608.txt` | mxdys's list, one machine per line, in order. |
+| `static/BB6_holdouts_515.txt` | mxdys's list, one machine per line, in order. |
 | `data/bb6/sources/` | One snapshot per source (inputs of the build). |
 | `scripts/bb6-holdouts/` | Importers, the build (`build.mjs`, rules in `conflicts.mjs`) and the tests. |
 | `.github/workflows/bb6-holdouts.yml` | Daily scheduled refresh that opens a data-update PR (see below). |

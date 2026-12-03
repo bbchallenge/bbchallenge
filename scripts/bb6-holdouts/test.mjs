@@ -36,6 +36,9 @@ test('final theorem detection', () => {
 	// comments (which nest) are ignored: an "Admitted" there does not reject a proof, a theorem there is none
 	assert.ok(hasFinalTheorem('Theorem nonhalt: ~halts tm c0.\nQed. (* was (* nested *) Admitted *)'));
 	assert.ok(!hasFinalTheorem('(* Theorem nonhalt: ~halts tm c0. *)'));
+	// a (* inside a string literal opens no comment (busycoq PR 92: a 6 MB table of such strings before the theorem)
+	assert.ok(hasFinalTheorem('Definition t := "a(*b""(*".\nTheorem nonhalt : ~ halts tm c0.\nQed.'));
+	assert.ok(!hasFinalTheorem('(* "*)" Theorem nonhalt: ~halts tm c0. *)'));
 	const a = '1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA';
 	const b = '1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB';
 	const proved = provedKeys(
@@ -55,10 +58,13 @@ test('snapshot: every holdout appears once, aliases are unique', () => {
 const fakeFetch = (routes) => async (url) => {
 	const path = url.replace('https://api.github.com', '');
 	for (const [prefix, body] of Object.entries(routes))
-		if (path.startsWith(prefix))
-			return typeof body === 'function'
-				? body()
-				: { ok: true, status: 200, headers: new Headers(), json: async () => body };
+		if (path.startsWith(prefix)) {
+			if (typeof body === 'function') return body();
+			// lists are served 100 to a page, as GitHub does
+			const page = Number(/[?&]page=(\d+)/.exec(path)?.[1] ?? 1);
+			const json = Array.isArray(body) ? body.slice((page - 1) * 100, page * 100) : body;
+			return { ok: true, status: 200, headers: new Headers(), json: async () => json };
+		}
 	return { ok: false, status: 404, headers: new Headers(), json: async () => ({}) };
 };
 
@@ -79,7 +85,8 @@ test('live: unchanged branch keeps the snapshot', async () => {
 		})
 	});
 	assert.ok(live.ok, live.error);
-	assert.equal(live.requests, 2);
+	// each page of pull requests, and the branch head
+	assert.equal(live.requests, Math.floor(prs.length / 100) + 2);
 	const o = overlay(data, live);
 	assert.ok([...o.values()].every((v) => !v.changed));
 });

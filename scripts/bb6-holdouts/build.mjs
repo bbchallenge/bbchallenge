@@ -78,7 +78,7 @@ const acc = list.map(() => ({
 const sheetCodes = new Set([...Object.keys(sheet.classifications), ...Object.keys(sheet.results)]);
 for (const code of [...sheetCodes].sort()) {
 	const i = rowOfCode(code);
-	if (i === undefined) continue; // not (any more) one of the 608
+	if (i === undefined) continue; // not (any more) on the list
 	const rel = relation(code, list[i]);
 	const c = sheet.classifications[code];
 	const r = sheet.results[code];

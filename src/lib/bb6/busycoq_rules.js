@@ -12,12 +12,23 @@ import { keysInText } from './tm_key.js';
 export const FINAL_THEOREM_RE =
 	/\b(?:Theorem|Lemma|Corollary|Fact)\s+[\w']+[^:.]*:\s*(?:~\s*)?\(?\s*halts(?:_in|_at_trans)?\b(?:[^.]|\.(?=[\w']))*\bc0\b/;
 
-/** Rocq source without its comments. Comments (* ... *) nest; an unclosed one runs to the end of the text. */
+/** Rocq source without its comments. Comments (* ... *) nest; an unclosed one runs to the end of the text.
+ * String literals are read as Rocq reads them, in comments too ("" is a quote inside one): a (* in a string opens
+ * no comment and a *) in one closes none. Proofs by reflection carry megabytes of such strings. */
 export function stripComments(text) {
 	let out = '',
 		depth = 0;
 	for (let i = 0; i < text.length; i++) {
-		if (text[i] === '(' && text[i + 1] === '*') depth++, i++;
+		if (text[i] === '"') {
+			let j = i + 1;
+			for (; j < text.length; j++)
+				if (text[j] === '"') {
+					if (text[j + 1] === '"') j++;
+					else break;
+				}
+			if (!depth) out += text.slice(i, j + 1);
+			i = j;
+		} else if (text[i] === '(' && text[i + 1] === '*') depth++, i++;
 		else if (depth && text[i] === '*' && text[i + 1] === ')') depth--, i++;
 		else if (!depth) out += text[i];
 	}

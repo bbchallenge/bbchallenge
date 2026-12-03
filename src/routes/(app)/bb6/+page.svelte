@@ -91,7 +91,7 @@
 	const decided: Decided[] = data.decided;
 	const TM_EXACT = new RegExp(`^${TM_RE.source}$`);
 	let showDecided = false;
-	// phones show the first rows as cards, the rest on request: 608 cards are a very long page
+	// phones show the first rows as cards, the rest on request: hundreds of cards are a very long page
 	const PHONE_ROWS = 50;
 	let allRows = false;
 	const decidedKey = new Map(decided.map((d) => [canonicalKey(d.tm)!, d.n]));
