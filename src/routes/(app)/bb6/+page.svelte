@@ -91,10 +91,6 @@
 	const decided: Decided[] = data.decided;
 	const TM_EXACT = new RegExp(`^${TM_RE.source}$`);
 	let showDecided = false;
-	// the list before this one: its machines that have left since can be shown alone
-	const prev = data.previous_list ?? null;
-	const leftPrev = (d: Decided) => (d as { left_since_previous?: boolean }).left_since_previous === true;
-	let onlyLeft = false;
 	// phones show the first rows as cards, the rest on request: hundreds of cards are a very long page
 	const PHONE_ROWS = 50;
 	let allRows = false;
@@ -108,7 +104,7 @@
 		if (/^#?\d+$/.test(needle)) return false; // numbers refer to today's list
 		return `${d.tm} ${d.class ?? ''} ${d.file ?? ''}`.toLowerCase().includes(needle);
 	}
-	$: decidedRows = decided.filter((d) => (!onlyLeft || leftPrev(d)) && decidedMatch(d, q, cls));
+	$: decidedRows = decided.filter((d) => decidedMatch(d, q, cls));
 	$: if (q.trim() && decidedRows.length && decidedRows.length < decided.length) showDecided = true;
 	const keyIndex = new Map<string, number>();
 	holdouts.forEach((h, i) => {
@@ -252,7 +248,6 @@
 		onlyWiki = p.get('wiki') === '1';
 		tag = p.get('tag') ?? '';
 		if (window.location.hash === '#decided') showDecided = true;
-		if (window.location.hash === '#left' && prev) showDecided = onlyLeft = true;
 		urlReady = true;
 		check();
 	});
@@ -296,7 +291,7 @@
 						<span class="text-xl font-semibold">holdouts left</span>
 					</p>
 					<p class="text-sm text-gray-400 mt-2">
-						{holdouts.length} on the <a class="link" href={data.list.discord_url} rel="external">{fmtDate(data.list.published)} list</a>{#if prev}{' '}(<a class="link" href="#decided" on:click={() => (showDecided = onlyLeft = true)}>{prev.count - holdouts.length} fewer than the one before</a>){/if}{#if counts.solved}, minus {counts.solved} proved since{/if}.
+						{holdouts.length} on the <a class="link" href={data.list.discord_url} rel="external">{fmtDate(data.list.published)} list</a>{#if counts.solved}, minus {counts.solved} proved since{/if}.
 					</p>
 				</div>
 
@@ -660,8 +655,8 @@
 			<details id="decided" class="mt-10 rounded-lg border border-gray-700/70 px-4 py-3 scroll-mt-4" bind:open={showDecided}>
 				<summary class="cursor-pointer font-semibold py-1">
 					{data.base_list.decided} machines decided since the
-					{data.base_list.count}-machine list of {data.base_list.published}{#if q.trim() || cls || onlyLeft}{' '}
-						<span class="font-normal text-gray-400">· {decidedRows.length} {onlyLeft && !q.trim() && !cls ? 'shown' : 'match the search'}</span>{/if}
+					{data.base_list.count}-machine list of {data.base_list.published}{#if q.trim() || cls}{' '}
+						<span class="font-normal text-gray-400">· {decidedRows.length} match the search</span>{/if}
 				</summary>
 				<p class="text-gray-300 mt-2 mb-4 max-w-[80ch]">
 					Machines on <a class="link" href={data.base_list.discord_url} rel="external">mxdys’s list of {data.base_list.published}</a>
@@ -670,14 +665,6 @@
 					<strong>Equivalent</strong>: busycoq proves it equivalent to another machine that is decided. Halts / non-halting is the
 					sheet’s note, where it has one.
 				</p>
-				{#if prev}
-					<p class="text-gray-300 mb-4 max-w-[80ch]">
-						<label class="cursor-pointer"><input type="checkbox" class="mr-2 align-middle" bind:checked={onlyLeft} />Only the {prev.decided} that
-							left since <a class="link" href={prev.discord_url} rel="external">the {prev.count}-machine list of {prev.published}</a></label>{#if prev.merged.length}.
-							{prev.merged.length === 1 ? 'One more machine of that list is' : `${prev.merged.length} more machines of that list are`} now listed as an equivalent of
-							{#each prev.merged as m, i}{i ? ', ' : ''}<a class="link" href="?q={m.tm}" on:click|preventDefault={() => (q = m.tm)}>holdout {m.into}</a>{/each}{/if}.
-					</p>
-				{/if}
 				{#if showDecided}
 				<table class="bb6 decided w-full text-base">
 					<caption class="sr-only">Decided since the {data.base_list.count}-machine list</caption>

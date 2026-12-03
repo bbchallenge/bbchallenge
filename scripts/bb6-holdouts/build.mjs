@@ -196,15 +196,6 @@ const holdouts = list.map((tm, i) => {
 // file that decides each and the sheet's verdict. Kept for reference; the page hides them by default.
 const VERDICT = { HALT: 'halts', NONHALT: 'non-halting', 'NONHALT (?)': 'non-halting' };
 const base = meta.base_list;
-// The list before this one: which of its machines left (decided, or shown equivalent to a machine still listed).
-const prev = meta.previous_list;
-const prevList = prev ? parseList(read(new URL(prev.file, ROOT))) : [];
-const prevKeys = new Set(prevList.map(canonicalKey));
-const listed = new Set(list);
-const prevMerged = prevList.flatMap((tm) => {
-	const i = holdoutOfKey.get(canonicalKey(tm));
-	return i === undefined || listed.has(tm) ? [] : [{ tm, into: i + 1 }];
-});
 const decided = (base ? parseList(read(new URL(base.file, ROOT))) : []).flatMap((tm, j) => {
 	const key = canonicalKey(tm);
 	if (holdoutOfKey.has(key)) return [];
@@ -221,8 +212,7 @@ const decided = (base ? parseList(read(new URL(base.file, ROOT))) : []).flatMap(
 			verdict: VERDICT[r?.status] ?? null,
 			by: proof ? 'proof' : eqv ? 'equivalence' : null,
 			file: (proof ?? eqv)?.file ?? null,
-			sheet_cell: r ? { tab: 'results', ref: r.cell } : null,
-			...(prevKeys.has(key) ? { left_since_previous: true } : {})
+			sheet_cell: r ? { tab: 'results', ref: r.cell } : null
 		}
 	];
 });
@@ -251,17 +241,6 @@ const out = {
 					discord_url: base.published_at,
 					file: base.url,
 					decided: decided.length
-				}
-		  }
-		: {}),
-	...(prev
-		? {
-				previous_list: {
-					count: prev.count,
-					published: prev.published,
-					discord_url: prev.published_at,
-					decided: decided.filter((d) => d.left_since_previous).length,
-					merged: prevMerged
 				}
 		  }
 		: {}),

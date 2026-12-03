@@ -28,9 +28,8 @@ No npm dependencies. Each step writes one file under `data/bb6/sources/`; `build
 ```sh
 # 1. New official list: save it as static/BB6_holdouts_<n>.txt and its equivalence groups as
 #    data/bb6/sources/BB6_holdouts_<m>_eqv_<n>.txt, then edit data/bb6/sources/list.json
-#    (count, published, published_by, discord links, file names). Move the list it replaces to
-#    data/bb6/sources/ and name it in list.json's previous_list (count, published, published_at, file);
-#    the previous_list file of before can go. The homepage count and file name follow from the data.
+#    (count, published, published_by, discord links, file names). The homepage
+#    count and file name follow from the data.
 
 # 2. busycoq: verify/ files at the head of BB6, and every PR
 node scripts/bb6-holdouts/fetch-busycoq.mjs            # --clone <dir> reuses a checkout of BB6
@@ -162,8 +161,6 @@ Each element of `holdouts` (one per line of the official list, in list order):
 sheet is built on) that are no longer holdouts: `n` (position in that list), `tm`, `class`, `verdict` (`halts` or
 `non-halting`, the sheet's note, else `null`), `by` (`proof` or `equivalence`) and `file`, the busycoq file that decides it.
 `fetch-busycoq.mjs` scans busycoq for these machines too; the base list is set in `list.json` (`base_list`).
-`left_since_previous` is set on the ones that were still on the list before this one (`previous_list`: `count`,
-`published`, `discord_url`, `decided`, and `merged[]` for machines now listed as an equivalent of holdout `into`).
 
 `history[]` is the wiki's table of published BB(6) lists, oldest first: `date`, `count`, `by`, and `link` (the Discord
 announcement) and `note` where the wiki has them.

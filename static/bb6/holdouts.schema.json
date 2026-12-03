@@ -73,42 +73,6 @@
 				}
 			}
 		},
-		"previous_list": {
-			"description": "The list before this one. Its machines that are no longer holdouts carry left_since_previous in decided[].",
-			"type": "object",
-			"required": ["count", "published", "discord_url", "decided", "merged"],
-			"properties": {
-				"count": {
-					"type": "integer"
-				},
-				"published": {
-					"type": "string"
-				},
-				"discord_url": {
-					"type": "string"
-				},
-				"decided": {
-					"description": "How many of its machines are in decided[]",
-					"type": "integer"
-				},
-				"merged": {
-					"description": "Its machines now listed as an equivalent of another holdout: into is that holdout's n",
-					"type": "array",
-					"items": {
-						"type": "object",
-						"required": ["tm", "into"],
-						"properties": {
-							"tm": {
-								"$ref": "#/$defs/machine"
-							},
-							"into": {
-								"type": "integer"
-							}
-						}
-					}
-				}
-			}
-		},
 		"busycoq": {
 			"type": "object",
 			"required": ["repo", "branch", "head", "snapshot_fetched_at", "pr_snapshot"],
@@ -582,10 +546,6 @@
 					},
 					"sheet_cell": {
 						"type": ["object", "null"]
-					},
-					"left_since_previous": {
-						"description": "Present (true) when the machine was still on previous_list",
-						"type": "boolean"
 					}
 				}
 			}
